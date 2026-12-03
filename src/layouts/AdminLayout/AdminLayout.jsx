@@ -154,7 +154,7 @@ export default function AdminLayout() {
           <div className="min-w-0">
             <div className="font-bold text-brand-400 text-sm sm:text-base">
               <Link
-                to="/"
+                to="/admin"
                 className="flex items-center gap-2 shrink-0"
                 onClick={() => setOpen(false)}
               >

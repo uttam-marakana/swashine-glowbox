@@ -88,7 +88,7 @@ export default function AdminLayout() {
       <aside className="hidden lg:flex fixed inset-y-0 left-0 z-40 w-60 xl:w-64 shrink-0 border-r border-white/10 bg-zinc-950 p-4 flex-col gap-2">
         <div className="px-2 py-3 mb-2">
           <Link
-            to="/"
+            to="/admin"
             className="flex items-center gap-2 shrink-0"
             onClick={() => setOpen(false)}
           >

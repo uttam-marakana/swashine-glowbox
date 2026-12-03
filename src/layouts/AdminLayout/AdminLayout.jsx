@@ -14,6 +14,7 @@ import {
   X,
   Image as Images, // or Images
 } from "lucide-react";
+import logo from "@/assets/images/logo-swashine.png";
 import { products as staticProducts } from "@/data/company";
 
 const linkClass = ({ isActive }) =>
@@ -86,7 +87,19 @@ export default function AdminLayout() {
       {/* ====== DESKTOP SIDEBAR =================================================== */}
       <aside className="hidden lg:flex fixed inset-y-0 left-0 z-40 w-60 xl:w-64 shrink-0 border-r border-white/10 bg-zinc-950 p-4 flex-col gap-2">
         <div className="px-2 py-3 mb-2">
-          <div className="font-bold text-brand-400">Swashine Admin</div>
+          <Link
+            to="/"
+            className="flex items-center gap-2 shrink-0"
+            onClick={() => setOpen(false)}
+          >
+            <img
+              src={logo}
+              alt="Swashine Glowbox"
+              className="h-14 sm:h-16 md:h-18 lg:h-[4.5rem] w-auto object-contain"
+              width={2000}
+              height={1000}
+            />
+          </Link>
 
           <div className="text-xs text-zinc-500 truncate mt-1">
             {user?.email}
@@ -140,7 +153,19 @@ export default function AdminLayout() {
         <div className="h-16 px-4 sm:px-6 flex items-center justify-between gap-3">
           <div className="min-w-0">
             <div className="font-bold text-brand-400 text-sm sm:text-base">
-              Swashine Admin
+              <Link
+                to="/"
+                className="flex items-center gap-2 shrink-0"
+                onClick={() => setOpen(false)}
+              >
+                <img
+                  src={logo}
+                  alt="Swashine Glowbox"
+                  className="h-14 sm:h-16 md:h-18 lg:h-[4.5rem] w-auto object-contain"
+                  width={2000}
+                  height={1000}
+                />
+              </Link>
             </div>
 
             <div className="text-[11px] sm:text-xs text-zinc-500 truncate max-w-[180px] sm:max-w-xs">

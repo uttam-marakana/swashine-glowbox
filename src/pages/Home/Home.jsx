@@ -12,7 +12,6 @@ import {
 } from "@/data/company";
 import { listProductsPublic } from "@/services/productService";
 import Button from "@/components/common/Button";
-import BeforeAfter from "@/components/common/BeforeAfter";
 import FaqList from "@/components/common/FaqList";
 import InstagramFeed from "@/components/common/InstagramFeed";
 import ResponsiveImage from "@/components/common/ResponsiveImage";
@@ -234,13 +233,6 @@ export default function Home() {
 
   const current = slides[slide] || slides[0];
 
-  const heroProduct =
-    products.find((p) => p.badge === "Popular" && p.image) ||
-    products.find((p) => p.image);
-
-  const previewImage =
-    heroProduct?.image || products.find((p) => p.image)?.image || null;
-
   return (
     <>
       <div className="fixed inset-0 pointer-events-none -z-10 overflow-hidden">
@@ -441,22 +433,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 2. Stats */}
-      <section className="w-full py-8 md:py-10 border-y border-white/5 bg-white/[0.02]">
-        <div className="page-container">
-          <div
-            className={`${glass} rounded-2xl md:rounded-[2rem] px-4 sm:px-6 py-8`}
-          >
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-8 text-center">
-              {stats.map((s) => (
-                <StatCell key={s.label} value={s.value} label={s.label} />
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 3. Featured products */}
+      {/* 2. Featured products */}
       <section
         id="products"
         className="w-full py-10 md:py-12 border-y border-white/5 bg-white/[0.02] scroll-mt-24"
@@ -518,6 +495,58 @@ export default function Home() {
         </div>
       </section>
 
+      {/* 3. Merged Trust (Stats) & Why Swashine Glowbox */}
+      <section id="why-us" className="py-10 md:py-12 scroll-mt-24">
+        <div className="page-container space-y-10">
+          <div
+            className={`${glass} rounded-2xl md:rounded-[2rem] px-4 sm:px-6 py-8`}
+          >
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-8 text-center">
+              {stats.map((s) => (
+                <StatCell key={s.label} value={s.value} label={s.label} />
+              ))}
+            </div>
+          </div>
+
+          <div>
+            <motion.h2
+              initial={{ opacity: 0 }}
+              whileInView={{ opacity: 1 }}
+              viewport={{ once: true }}
+              className="text-3xl md:text-4xl font-bold text-center mb-8"
+            >
+              Why Swashine Glowbox?
+            </motion.h2>
+            <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-5">
+              {features.map((f, i) => {
+                const Icon = iconMap[f.icon] || Zap;
+                return (
+                  <motion.div
+                    key={f.title}
+                    initial={{ opacity: 0, y: 20 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ delay: i * 0.1 }}
+                    whileHover={{ y: -8 }}
+                    className={`${cardInteractive} p-6 md:p-8 group`}
+                  >
+                    <div className="w-12 h-12 rounded-2xl bg-brand-500/15 border border-brand-400/20 flex items-center justify-center mb-5 transition duration-300 group-hover:scale-110 group-hover:bg-brand-500/25 group-hover:shadow-[0_0_24px_rgba(251,191,36,0.25)]">
+                      <Icon className="w-6 h-6 text-brand-400 transition group-hover:text-brand-300" />
+                    </div>
+                    <h3 className="text-xl font-semibold mb-3 group-hover:text-brand-300 transition">
+                      {f.title}
+                    </h3>
+                    <p className="text-sm text-zinc-400 leading-relaxed">
+                      {f.desc}
+                    </p>
+                  </motion.div>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* 4. Industries */}
       <section className="py-10 md:py-12">
         <div className="page-container">
@@ -551,167 +580,98 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 5. How it works */}
-      <HowItWorksSection />
-
-      {/* 6. Features */}
-      <section className="py-10 md:py-12">
-        <div className="page-container">
-          <motion.h2
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            viewport={{ once: true }}
-            className="text-3xl md:text-4xl font-bold text-center mb-8"
-          >
-            Why Swashine Glowbox?
-          </motion.h2>
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-5">
-            {features.map((f, i) => {
-              const Icon = iconMap[f.icon] || Zap;
-              return (
-                <motion.div
-                  key={f.title}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: i * 0.1 }}
-                  whileHover={{ y: -8 }}
-                  className={`${cardInteractive} p-6 md:p-8 group`}
-                >
-                  <div className="w-12 h-12 rounded-2xl bg-brand-500/15 border border-brand-400/20 flex items-center justify-center mb-5 transition duration-300 group-hover:scale-110 group-hover:bg-brand-500/25 group-hover:shadow-[0_0_24px_rgba(251,191,36,0.25)]">
-                    <Icon className="w-6 h-6 text-brand-400 transition group-hover:text-brand-300" />
+      {/* 5. Merged Social Proof (Reviews + Reels) */}
+      <section id="social-proof" className="py-10 md:py-12 scroll-mt-24">
+        <div className="page-container space-y-12">
+          <div>
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-3 mb-8">
+              <h2 className="text-3xl md:text-4xl font-bold">
+                Customer reviews
+              </h2>
+              <Link
+                to="/reviews"
+                className="text-brand-400 text-sm hover:underline"
+              >
+                All reviews →
+              </Link>
+            </div>
+            <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-5">
+              {reviews.map((r, i) => (
+                <div key={i} className={`${glassCard} p-6`}>
+                  <div className="text-brand-400 text-sm mb-2">
+                    {"★".repeat(r.rating)}
                   </div>
-                  <h3 className="text-xl font-semibold mb-3 group-hover:text-brand-300 transition">
-                    {f.title}
-                  </h3>
-                  <p className="text-sm text-zinc-400 leading-relaxed">
-                    {f.desc}
+                  <p className="text-sm text-zinc-300 line-clamp-4 mb-3">
+                    “{r.text}”
                   </p>
-                </motion.div>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
-      {/* 7. Before / After */}
-      <section className="py-10 md:py-12">
-        <div className="page-container">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="text-center mb-6"
-          >
-            <span className="text-brand-400 text-sm font-semibold tracking-widest uppercase">
-              See the Difference
-            </span>
-          </motion.div>
-          <div
-            className={`${glass} rounded-2xl md:rounded-[2rem] p-4 sm:p-6 md:p-8`}
-          >
-            <div className="w-full flex justify-center">
-              <BeforeAfter
-                title="Before & After"
-                description="Upload one photo, then toggle OFF / ON to preview unlit vs illuminated."
-                defaultSrc={previewImage}
-                defaultOffSrc={previewImage}
-                defaultOnSrc={previewImage}
-              />
+                  <div className="text-xs text-zinc-500">{r.name}</div>
+                </div>
+              ))}
             </div>
           </div>
-        </div>
-      </section>
 
-      {/* 7. Reviews */}
-      <section className="py-10 md:py-12">
-        <div className="page-container">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-3 mb-8">
-            <h2 className="text-3xl md:text-4xl font-bold">Customer reviews</h2>
-            <Link
-              to="/reviews"
-              className="text-brand-400 text-sm hover:underline"
-            >
-              All reviews →
-            </Link>
-          </div>
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-5">
-            {reviews.map((r, i) => (
-              <div key={i} className={`${glassCard} p-6`}>
-                <div className="text-brand-400 text-sm mb-2">
-                  {"★".repeat(r.rating)}
-                </div>
-                <p className="text-sm text-zinc-300 line-clamp-4 mb-3">
-                  “{r.text}”
-                </p>
-                <div className="text-xs text-zinc-500">{r.name}</div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 8. Instagram */}
-      <section className="py-10 md:py-12">
-        <div className="page-container">
           <InstagramFeed />
         </div>
       </section>
 
-      {/* 9. FAQ */}
-      <section
-        id="faq"
-        className="w-full py-10 md:py-12 border-y border-white/5 bg-white/[0.02] scroll-mt-24"
-      >
-        <div className="page-container">
-          <div className="mx-auto">
-            <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-2 mb-6">
-              <h2 className="text-3xl md:text-4xl font-bold">FAQs</h2>
-              <Link
-                to="/faq"
-                className="text-brand-400 text-sm hover:underline mt-2 inline-block"
-              >
-                View all FAQs →
-              </Link>
-            </div>
-            <div className={`${glass} rounded-3xl p-4 md:p-6`}>
-              <FaqList items={faqs.slice(0, 5)} />
-            </div>
-          </div>
-        </div>
-      </section>
+      {/* 6. How it works */}
+      <HowItWorksSection />
 
-      {/* 10. CTA */}
-      <section id="contact" className="w-full py-12 md:py-14 scroll-mt-24">
-        <div className="page-container">
-          <div className="mx-auto">
-            <div
-              className={`${glass} rounded-2xl md:rounded-[2rem] p-8 md:p-12 text-center relative overflow-hidden`}
-            >
-              <div className="absolute inset-0 bg-gradient-to-br from-brand-500/10 via-transparent to-transparent pointer-events-none" />
-              <h2 className="relative text-3xl font-bold mb-3">
-                Ready to light up your space?
-              </h2>
-              <p className="relative text-zinc-400 mb-8 max-w-md mx-auto">
-                Get a custom quote on WhatsApp or explore our full product
-                range.
-              </p>
-              <div className="relative flex flex-wrap justify-center gap-4">
-                <Button href="/products" className="text-lg px-10 py-4">
-                  View all products
-                </Button>
-                <Button
-                  variant="whatsapp"
-                  href={`https://wa.me/${company.whatsapp}`}
-                  className="text-lg px-10 py-4"
+      {/* 7. FAQs & Final CTA */}
+      <div className="space-y-4">
+        <section
+          id="faq"
+          className="w-full py-10 md:py-12 border-y border-white/5 bg-white/[0.02] scroll-mt-24"
+        >
+          <div className="page-container">
+            <div className="mx-auto">
+              <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-2 mb-6">
+                <h2 className="text-3xl md:text-4xl font-bold">FAQs</h2>
+                <Link
+                  to="/faq"
+                  className="text-brand-400 text-sm hover:underline mt-2 inline-block"
                 >
-                  WhatsApp us
-                </Button>
+                  View all FAQs →
+                </Link>
+              </div>
+              <div className={`${glass} rounded-3xl p-4 md:p-6`}>
+                <FaqList items={faqs.slice(0, 5)} />
               </div>
             </div>
           </div>
-        </div>
-      </section>
+        </section>
+
+        <section id="contact" className="w-full py-12 md:py-14 scroll-mt-24">
+          <div className="page-container">
+            <div className="mx-auto">
+              <div
+                className={`${glass} rounded-2xl md:rounded-[2rem] p-8 md:p-12 text-center relative overflow-hidden`}
+              >
+                <div className="absolute inset-0 bg-gradient-to-br from-brand-500/10 via-transparent to-transparent pointer-events-none" />
+                <h2 className="relative text-3xl font-bold mb-3">
+                  Ready to light up your space?
+                </h2>
+                <p className="relative text-zinc-400 mb-8 max-w-md mx-auto">
+                  Get a custom quote on WhatsApp or explore our full product
+                  range.
+                </p>
+                <div className="relative flex flex-wrap justify-center gap-4">
+                  <Button href="/products" className="text-lg px-10 py-4">
+                    View all products
+                  </Button>
+                  <Button
+                    variant="whatsapp"
+                    href={`https://wa.me/${company.whatsapp}`}
+                    className="text-lg px-10 py-4"
+                  >
+                    WhatsApp us
+                  </Button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
     </>
   );
 }
